@@ -1,18 +1,31 @@
 <script>
   import * as THREE from 'three';
   import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-  import { T, useTask, useThrelte } from '@threlte/core';
+  import { T, useLoader, useTask, useThrelte } from '@threlte/core';
   import { useGltf } from '@threlte/extras';
   import { SecondOrder } from './dynamics.js';
 
   let { onready } = $props();
   const { renderer, scene } = useThrelte();
   const gltf = useGltf('./model.glb');
+  const surfaceMaps = useLoader(THREE.TextureLoader).load({
+    map: './color.png',
+    aoMap: './ao.png',
+    normalMap: './normal.png',
+    roughnessMap: './roughness.png'
+  }, {
+    transform(texture) {
+      // GLB UV'leri doku koordinatlarının üst köşeden başlamasını bekler.
+      texture.flipY = false;
+      return texture;
+    }
+  });
 
   // GLB materyalleri için nötr stüdyo yansıması.
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 
   let fit = $state({ s: 1, p: [0, 0, 0] });
+  let ready = $state(false);
   let rot = $state([0, 0, 0]);
   let pointer = [0, 0], angle = 0, lastY = typeof window !== 'undefined' ? window.scrollY : 0;
   const tilt = new SecondOrder(1.4, 0.5, 2.0, [0, 0]);   // imleç eğimi
@@ -20,12 +33,28 @@
 
   $effect(() => {
     const g = $gltf;
-    if (!g) return;
+    const maps = $surfaceMaps;
+    if (!g || !maps) return;
+
+    maps.map.colorSpace = THREE.SRGBColorSpace;
+    const materials = new Set();
+    g.scene.traverse((object) => {
+      if (!object.isMesh || !object.geometry.hasAttribute('uv')) return;
+      for (const material of [object.material].flat()) {
+        if (material.isMeshStandardMaterial) materials.add(material);
+      }
+    });
+    for (const material of materials) {
+      Object.assign(material, maps);
+      material.needsUpdate = true;
+    }
+
     const box = new THREE.Box3().setFromObject(g.scene);
     const size = box.getSize(new THREE.Vector3());
     const c = box.getCenter(new THREE.Vector3());
     const s = 2.7 / Math.max(size.x, size.y, size.z);
     fit = { s, p: [-c.x * s, -c.y * s, -c.z * s] };
+    ready = true;
     onready?.();
   });
 
@@ -45,7 +74,7 @@
 <T.AmbientLight intensity={0.35} />
 <T.DirectionalLight position={[3, 4, 5]} intensity={1.8} />
 <T.DirectionalLight position={[-4, 1, -3]} intensity={0.9} />
-{#if $gltf}
+{#if ready && $gltf}
   <T.Group rotation={rot}>
     <T is={$gltf.scene} scale={fit.s} position={fit.p} />
   </T.Group>
