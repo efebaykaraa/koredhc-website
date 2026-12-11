@@ -23,6 +23,7 @@
 
   // GLB materyalleri için nötr stüdyo yansıması.
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 2.5;
 
   let fit = $state({ s: 1, p: [0, 0, 0] });
   let ready = $state(false);
