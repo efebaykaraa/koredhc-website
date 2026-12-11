@@ -4,7 +4,7 @@
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
   import { SecondOrder, PRESETS } from './dynamics.js';
-  import { folders, readerUrl } from './data.js';
+  import { folders } from './data.js';
 
   const BACK = 'M6 14a8 8 0 0 1 8-8h26l10 12h56a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z';
   const FRONT = 'M6 32a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v54a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z';
@@ -166,7 +166,7 @@
       </div>
     </button>
     {#each f.items as it, k}
-      <a class="sub" class:live={open === i} style="--c:{f.color}" bind:this={sEls[i][k]} href={`${readerUrl}${it.hash}`}
+      <a class="sub" class:live={open === i} style="--c:{f.color}" bind:this={sEls[i][k]} href={it.hash}
         tabindex={open === i ? 0 : -1} aria-hidden={open !== i}>
         <div class="tilt"><i>{String(k + 1).padStart(2, '0')}</i>{it.title}</div>
       </a>
