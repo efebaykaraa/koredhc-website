@@ -14,8 +14,8 @@ function redirectOldReaderLink() {
 if (!redirectOldReaderLink()) {
   const { pathname, search, hash } = window.location;
   const base = import.meta.env.BASE_URL;
-  if (pathname === base) {
-    window.history.replaceState(window.history.state, '', `${base}index.html${search}${hash}`);
+  if (pathname === `${base}index.html`) {
+    window.history.replaceState(window.history.state, '', `${base}${search}${hash}`);
   }
 
   window.addEventListener('hashchange', redirectOldReaderLink);
