@@ -44,7 +44,7 @@
 <main class="reading-page">
   <div class="reading-tools">
     <div class="reading-links">
-      <a href={`${homeUrl}#dosyalar`}>← Klasörlere dön</a>
+      <a href={homeUrl}>← Ana sayfaya dön</a>
     </div>
     <nav aria-label={active.folder.title}>
       <p>{active.folder.title}</p>
