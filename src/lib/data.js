@@ -1,5 +1,5 @@
 export const DOC_URL = 'https://docs.google.com/document/d/1nc_KwqSwAvGHg_FjUFke6bK92ctAOYeaC0XIg02z8tY/edit?tab=t.0';
-export const readerUrl = `${import.meta.env.BASE_URL}okuyucu/`;
+export const readerUrl = './okuyucu/';
 // icon: 24x24 çizgi ikon (SVG iç içeriği)
 export const folders = [
   { title: 'Tarih ve dış politika', slug: 'tarih-ve-dis-politika', color: '#c8102e',

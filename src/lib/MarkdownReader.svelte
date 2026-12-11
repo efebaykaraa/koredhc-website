@@ -4,7 +4,7 @@
   import { renderDocument } from './markdown.js';
 
   const documents = folders.flatMap((folder) => folder.items.map((item) => ({ ...item, folder })));
-  const homeUrl = import.meta.env.BASE_URL;
+  const homeUrl = '../';
 
   function selectionFromHash() {
     return documents.find((item) => item.hash === window.location.hash) ?? documents[0];

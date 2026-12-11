@@ -5,7 +5,7 @@
 </script>
 
 <div class="model" aria-hidden="true">
-  <img src={`${import.meta.env.BASE_URL}hero-model.webp`} alt="" class:hide={ready} />
+  <img src="./hero-model.webp" alt="" class:hide={ready} />
   <Canvas><Scene onready={() => (ready = true)} /></Canvas>
 </div>
 
