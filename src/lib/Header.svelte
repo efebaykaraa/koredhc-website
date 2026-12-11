@@ -1,10 +1,17 @@
+<script>
+  import { readerUrl } from './data.js';
+
+  let { reading = false } = $props();
+  let homeHref = $derived(reading ? '../' : '#top');
+</script>
+
 <header class="top" id="top">
   <div class="wrap flex min-h-[5.2rem] flex-wrap items-center justify-between gap-4 py-[11px]">
-    <a class="word" href="#top"><span class="star" aria-hidden="true"></span>KORE DHC <small>OKUMA DOSYASI</small></a>
+    <a class="word" href={homeHref}><span class="star" aria-hidden="true"></span>KORE DHC <small>OKUMA DOSYASI</small></a>
     <nav class="flex flex-wrap gap-x-[1.6rem] gap-y-2 text-[.9rem] font-semibold" aria-label="Ana menü">
-      <a href="#top">Ana sayfa</a>
-      <a href="#dosyalar">Klasörler</a>
-      <a href="#okuyucu">Okuyucu</a>
+      <a href={homeHref}>Ana sayfa</a>
+      <a href={reading ? '../#dosyalar' : '#dosyalar'}>Klasörler</a>
+      <a href={reading ? './' : readerUrl}>Okuyucu</a>
     </nav>
   </div>
 </header>

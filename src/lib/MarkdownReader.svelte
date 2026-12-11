@@ -1,14 +1,40 @@
 <script>
+  import { onMount, tick } from 'svelte';
+  import Header from './Header.svelte';
+  import { folders } from './data.js';
   import { renderDocument } from './markdown.js';
 
-  let { active, element = $bindable() } = $props();
+  const documents = folders.flatMap((folder) => folder.items.map((item) => ({ ...item, folder })));
+  let hash = $state(window.location.hash);
+  let active = $derived(documents.find((item) => item.hash === hash) ?? documents[0]);
+  let element = $state();
   let content = $derived(renderDocument(active.path));
+
+  onMount(() => {
+    async function selectFromHash() {
+      const next = window.location.hash;
+      hash = next;
+      await tick();
+      if (window.location.hash !== next) return;
+      element?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', selectFromHash);
+    return () => window.removeEventListener('hashchange', selectFromHash);
+  });
 </script>
+
+<svelte:head>
+  <title>{active.title} · Kore DHC</title>
+</svelte:head>
+
+<Header reading />
 
 <main class="reading-page" bind:this={element} tabindex="-1">
   <div class="reading-tools">
     <div class="reading-links">
-      <a href="#top">← Ana sayfaya dön</a>
+      <a href="../">← Ana sayfaya dön</a>
     </div>
     <nav aria-label={active.folder.title}>
       <p>{active.folder.title}</p>
