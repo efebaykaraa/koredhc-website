@@ -21,7 +21,7 @@ export const folders = [
 ].map((folder) => ({
   ...folder,
   items: folder.items.map(([title, slug]) => {
-    const path = `${folder.slug}/${slug}`;
-    return { title, path, hash: `#oku/${path}` };
+    const path = `${folder.slug.replaceAll('-', '_')}/${slug}`;
+    return { title, path, hash: `#oku/${folder.slug}/${slug}` };
   })
 }));

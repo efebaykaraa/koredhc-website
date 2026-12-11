@@ -1,9 +1,9 @@
 import MarkdownIt from 'markdown-it';
 
-const documents = import.meta.glob('../../kore-dhc-markdown/*/*.md', {
+const documents = import.meta.glob('../../archieve/*/*.md', {
   query: '?raw', import: 'default'
 });
-const images = import.meta.glob('../../kore-dhc-markdown/**/*.{png,jpg,jpeg,webp,gif,avif}', {
+const images = import.meta.glob('../../archieve/**/*.{png,jpg,jpeg,webp,gif,avif}', {
   query: '?url', import: 'default', eager: true
 });
 
@@ -25,7 +25,7 @@ markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
 };
 
 export async function renderDocument(path) {
-  const file = `/kore-dhc-markdown/${path}.md`;
+  const file = `/archieve/${path}.md`;
   const load = documents[`../..${file}`];
   if (!load) throw new Error(`Markdown file not found: ${path}`);
   const documentUrl = new URL(file, 'https://markdown.invalid');
