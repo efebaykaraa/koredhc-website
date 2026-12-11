@@ -167,7 +167,7 @@
     </button>
     {#each f.items as it, k}
       <a class="sub" class:live={open === i} style="--c:{f.color}" bind:this={sEls[i][k]} href={it.href}
-        target="_blank" rel="noopener" tabindex={open === i ? 0 : -1} aria-hidden={open !== i}>
+        tabindex={open === i ? 0 : -1} aria-hidden={open !== i}>
         <div class="tilt"><i>{String(k + 1).padStart(2, '0')}</i>{it.title}</div>
       </a>
     {/each}

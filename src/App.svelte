@@ -2,7 +2,7 @@
   import Hero3D from './lib/Hero3D.svelte';
   import FolderStage from './lib/FolderStage.svelte';
   import FolderGrid from './lib/FolderGrid.svelte';
-  import { DOC_URL } from './lib/data.js';
+  import MarkdownReader from './lib/MarkdownReader.svelte';
 
   let gridReady = $state(false);
   let glow = $state(100);
@@ -12,7 +12,7 @@
 <header class="top">
   <div class="wrap flex min-h-[5.2rem] flex-wrap items-center justify-between gap-4 py-[11px]">
     <a class="word" href="#top"><span class="star"></span>KORE DHC <small>OKUMA DOSYASI</small></a>
-    <nav class="flex gap-[1.6rem] text-[.9rem] font-semibold"><a href="#top">Ana sayfa</a><a href="#dosyalar">Klasörler</a><a href={DOC_URL}>Belge</a></nav>
+    <nav class="flex gap-[1.6rem] text-[.9rem] font-semibold"><a href="#top">Ana sayfa</a><a href="#dosyalar">Klasörler</a><a href="#okuyucu">Okuyucu</a></nav>
   </div>
 </header>
 
@@ -52,6 +52,7 @@
       <FolderStage />
     </div>
   </section>
+  <MarkdownReader />
 </main>
 
 <style>
