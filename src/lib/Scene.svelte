@@ -9,12 +9,8 @@
   const { renderer, scene } = useThrelte();
   const gltf = useGltf('./model.glb');
 
-  // GLB içinde materyal yok → kendi kırmızı lake materyalimiz + stüdyo yansıması
+  // GLB materyalleri için nötr stüdyo yansıması.
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  const red = getComputedStyle(document.documentElement).getPropertyValue('--red').trim();
-  const mat = new THREE.MeshPhysicalMaterial({ color: red, emissive: red, emissiveIntensity: 0.18,
-    metalness: 0.14, roughness: 0.32, specularIntensity: 0.35, clearcoat: 0.28,
-    clearcoatRoughness: 0.22, envMapIntensity: 0.65, toneMapped: false });
 
   let fit = $state({ s: 1, p: [0, 0, 0] });
   let rot = $state([0, 0, 0]);
@@ -30,7 +26,6 @@
     const c = box.getCenter(new THREE.Vector3());
     const s = 2.7 / Math.max(size.x, size.y, size.z);
     fit = { s, p: [-c.x * s, -c.y * s, -c.z * s] };
-    g.scene.traverse((o) => { if (o.isMesh) o.material = mat; });
     onready?.();
   });
 
@@ -49,7 +44,7 @@
 <T.PerspectiveCamera makeDefault position={[0, 0, 7]} fov={30} />
 <T.AmbientLight intensity={0.35} />
 <T.DirectionalLight position={[3, 4, 5]} intensity={1.8} />
-<T.DirectionalLight position={[-4, 1, -3]} intensity={0.9} color="#ffd9d9" />
+<T.DirectionalLight position={[-4, 1, -3]} intensity={0.9} />
 {#if $gltf}
   <T.Group rotation={rot}>
     <T is={$gltf.scene} scale={fit.s} position={fit.p} />
