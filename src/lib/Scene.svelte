@@ -7,7 +7,7 @@
 
   let { onready } = $props();
   const { renderer, scene } = useThrelte();
-  const gltf = useGltf('/model.glb');
+  const gltf = useGltf(`${import.meta.env.BASE_URL}model.glb`);
 
   // GLB içinde materyal yok → kendi kırmızı lake materyalimiz + stüdyo yansıması
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
