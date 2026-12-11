@@ -45,7 +45,6 @@
   <div class="reading-tools">
     <div class="reading-links">
       <a href={`${homeUrl}#dosyalar`}>← Klasörlere dön</a>
-      <a href={DOC_URL}>Kaynak belge</a>
     </div>
     <nav aria-label={active.folder.title}>
       <p>{active.folder.title}</p>
