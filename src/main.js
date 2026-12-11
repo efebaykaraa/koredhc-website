@@ -12,6 +12,12 @@ function redirectOldReaderLink() {
 }
 
 if (!redirectOldReaderLink()) {
+  const { pathname, search, hash } = window.location;
+  const base = import.meta.env.BASE_URL;
+  if (pathname === base) {
+    window.history.replaceState(window.history.state, '', `${base}index.html${search}${hash}`);
+  }
+
   window.addEventListener('hashchange', redirectOldReaderLink);
   mount(App, { target: document.getElementById('app') });
 }
