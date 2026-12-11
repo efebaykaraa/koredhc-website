@@ -8,6 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@threlte/core": "^8.0.0",
     "@threlte/extras": "^9.0.0",
     "markdown-it": "^15.0.3",

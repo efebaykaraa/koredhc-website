@@ -1,11 +1,31 @@
 <script>
+  import { onMount } from 'svelte';
   import Hero3D from './Hero3D.svelte';
   import FolderStage from './FolderStage.svelte';
-  import FolderGrid from './FolderGrid.svelte';
 
   let gridReady = $state(false);
   let glow = $state(100);
   let distortion = $state(50);
+  let Grid = $state();
+  let foldersSection;
+
+  onMount(() => {
+    let disposed = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      observer.disconnect();
+      import('./FolderGrid.svelte').then(({ default: component }) => {
+        if (!disposed) Grid = component;
+      }).catch(() => {}); // The CSS grid remains visible without WebGL.
+    }, { rootMargin: '120px' });
+    observer.observe(foldersSection);
+
+    return () => {
+      disposed = true;
+      observer.disconnect();
+    };
+  });
 </script>
 
 <main>
@@ -19,10 +39,12 @@
     <div class="hero-art"><Hero3D /></div>
   </section>
 
-  <section class="bg-deep text-white" id="dosyalar">
+  <section class="bg-deep text-white" id="dosyalar" bind:this={foldersSection}>
     <div class="flagrule"></div>
     <div class="folder-content relative">
-      <FolderGrid bind:ready={gridReady} glowIntensity={glow / 100} distortionIntensity={distortion / 100} />
+      {#if Grid}
+        <Grid bind:ready={gridReady} glowIntensity={glow / 100} distortionIntensity={distortion / 100} />
+      {/if}
       <div class="wrap relative flex flex-wrap items-center justify-between gap-2 pt-8">
         <h2 class="text-[clamp(1.8rem,3.5vw,2.6rem)] tracking-[.02em] uppercase">Konu klasörleri</h2>
         {#if import.meta.env.DEV && gridReady}

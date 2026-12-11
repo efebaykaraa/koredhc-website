@@ -7,6 +7,7 @@ export default defineConfig({
   base: './',
   plugins: [tailwindcss(), svelte()],
   build: {
+    cssCodeSplit: false,
     rollupOptions: {
       input: [
         fileURLToPath(new URL('./index.html', import.meta.url)),
