@@ -24,15 +24,6 @@ markdown.renderer.rules.image = (tokens, index, options, env, renderer) => {
   return renderImage(tokens, index, options, env, renderer);
 };
 
-// Nest the document's headings below the reader's h2.
-for (const rule of ['heading_open', 'heading_close']) {
-  markdown.renderer.rules[rule] = (tokens, index, options, env, renderer) => {
-    const token = tokens[index];
-    token.tag = `h${Math.min(Number(token.tag[1]) + 2, 6)}`;
-    return renderer.renderToken(tokens, index, options);
-  };
-}
-
 export async function renderDocument(path) {
   const file = `/kore-dhc-markdown/${path}.md`;
   const load = documents[`../..${file}`];
