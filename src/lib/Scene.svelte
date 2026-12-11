@@ -1,6 +1,7 @@
 <script>
   import * as THREE from 'three';
   import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+  import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
   import { T, useLoader, useTask, useThrelte } from '@threlte/core';
   import { useGltf } from '@threlte/extras';
   import { SecondOrder } from './dynamics.js';
@@ -23,7 +24,12 @@
 
   // GLB materyalleri için nötr stüdyo yansıması.
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 2.5;
+  scene.environmentIntensity = 2;
+
+  RectAreaLightUniformsLib.init();
+  const keyLight = new THREE.RectAreaLight('#fff6ef', 12, 3.5, 4.5);
+  keyLight.position.set(3.4, 2.3, 4.5);
+  keyLight.lookAt(0, 0, 0);
 
   let fit = $state({ s: 1, p: [0, 0, 0] });
   let ready = $state(false);
@@ -73,7 +79,7 @@
 
 <T.PerspectiveCamera makeDefault position={[0, 0, 7]} fov={30} />
 <T.AmbientLight intensity={0.35} />
-<T.DirectionalLight position={[3, 4, 5]} intensity={1.8} />
+<T is={keyLight} />
 <T.DirectionalLight position={[-4, 1, -3]} intensity={0.9} />
 {#if ready && $gltf}
   <T.Group rotation={rot}>
