@@ -24,6 +24,7 @@ export default defineConfig({
   base: './',
   plugins: [heroTextures, tailwindcss(), svelte()],
   build: {
+    sourcemap: true,
     cssCodeSplit: false,
     rollupOptions: {
       input: [
