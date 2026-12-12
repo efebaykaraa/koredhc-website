@@ -4,16 +4,20 @@
   import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
   import { T, useLoader, useTask, useThrelte } from '@threlte/core';
   import { useGltf } from '@threlte/extras';
+  import colorMap from '../assets/hero/color.png?hero-texture';
+  import aoMap from '../assets/hero/ao.png?hero-texture';
+  import normalMap from '../assets/hero/normal.png?hero-texture';
+  import roughnessMap from '../assets/hero/roughness.png?hero-texture';
   import { SecondOrder } from './dynamics.js';
 
   let { onready } = $props();
   const { renderer, scene } = useThrelte();
   const gltf = useGltf('./model.glb');
   const surfaceMaps = useLoader(THREE.TextureLoader).load({
-    map: './color.png',
-    aoMap: './ao.png',
-    normalMap: './normal.png',
-    roughnessMap: './roughness.png'
+    map: colorMap,
+    aoMap,
+    normalMap,
+    roughnessMap
   }, {
     transform(texture) {
       // GLB UV'leri doku koordinatlarının üst köşeden başlamasını bekler.
